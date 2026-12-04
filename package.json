@@ -1,0 +1,20 @@
+{
+  "name": "myroutine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ton planning personnel et le suivi de tes objectifs",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:bundle": "npm run android:sync && cd android && gradlew.bat bundleRelease",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}
