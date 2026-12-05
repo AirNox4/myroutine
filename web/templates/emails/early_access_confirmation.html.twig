@@ -1,0 +1,70 @@
+{# Email clients ignore <style> blocks and modern CSS: tables and inline styles only. #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Ta place pour la bêta MyRoutine est réservée</title>
+</head>
+<body style="margin:0;padding:0;background:#0b0c10;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0b0c10;">
+    <tr>
+        <td align="center" style="padding:32px 16px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#f2f3f5;">
+                <tr>
+                    <td style="padding:0 0 24px;">
+                        <table role="presentation" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td width="36" height="36" align="center" style="background:#8b7cff;background-image:linear-gradient(135deg,#8b7cff,#5b8cff);border-radius:11px;font-weight:900;font-size:17px;color:#ffffff;">M</td>
+                                <td style="padding-left:10px;font-weight:700;font-size:18px;color:#f2f3f5;">MyRoutine</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="background:#15171d;border:1px solid #343946;border-radius:20px;padding:32px 28px;">
+                        <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c4bcff;">Accès anticipé confirmé</p>
+                        <h1 style="margin:0 0 14px;font-size:26px;line-height:1.2;color:#f2f3f5;">Merci {{ first_name }}, c’est noté&nbsp;!</h1>
+                        <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#9ba1ad;">Ta place pour la bêta de MyRoutine est réservée. On t’écrit dès que ton invitation est prête.</p>
+
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#101217;border:1px solid #262a33;border-radius:14px;">
+                            <tr>
+                                <td style="padding:16px 18px;">
+                                    <span style="display:block;font-size:13px;color:#9ba1ad;">Ta place dans la file</span>
+                                    <span style="font-size:16px;font-weight:700;color:#f2f3f5;">Testeur·se {{ platform }}</span>
+                                </td>
+                                <td align="right" style="padding:16px 18px;font-size:30px;font-weight:800;color:#8b7cff;">#{{ position }}</td>
+                            </tr>
+                        </table>
+
+                        <p style="margin:28px 0 12px;font-size:15px;font-weight:700;color:#f2f3f5;">La suite</p>
+                        {% for step in [
+                            ['Surveille ta boîte mail.', 'L’invitation contient le lien vers le test sur le Play Store.'],
+                            ['Installe l’app', 'et configure ton planning de la semaine.'],
+                            ['Dis-nous ce que tu en penses', 'en répondant simplement à nos e-mails.'],
+                        ] %}
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
+                                <tr>
+                                    <td width="34" valign="top" style="padding-top:1px;">
+                                        <div style="width:24px;height:24px;line-height:24px;border-radius:12px;background:#2b2750;color:#c4bcff;font-size:12px;font-weight:800;text-align:center;">{{ loop.index }}</div>
+                                    </td>
+                                    <td style="font-size:15px;line-height:1.5;color:#9ba1ad;"><strong style="color:#f2f3f5;">{{ step[0] }}</strong> {{ step[1] }}</td>
+                                </tr>
+                            </table>
+                        {% endfor %}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:22px 8px 0;font-size:13px;line-height:1.6;color:#6e7480;text-align:center;">
+                        Tu n’es pas à l’origine de cette inscription, ou tu veux te désinscrire&nbsp;?<br>
+                        Réponds à cet e-mail ou écris à <a href="mailto:{{ contact_email }}" style="color:#c4bcff;">{{ contact_email }}</a>.<br><br>
+                        © {{ 'now'|date('Y') }} MyRoutine · Ton rythme. Tes objectifs. Ta progression.
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

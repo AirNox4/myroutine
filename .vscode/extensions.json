@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "hediet.vscode-drawio",
+    "bierner.markdown-mermaid",
+    "mtxr.sqltools",
+    "mtxr.sqltools-driver-sqlite",
+    "qwtel.sqlite-viewer"
+  ]
+}

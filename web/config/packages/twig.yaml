@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schema.json
+twig:
+    file_name_pattern: '*.twig'
+    globals:
+        contact_email: { value: '%env(CONTACT_EMAIL)%' }
+
+when@test:
+    twig:
+        strict_variables: true

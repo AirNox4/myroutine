@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Accès anticipé · MyRoutine{% endblock %}
+
+{% block body %}
+<div class="container">
+    <header class="page-head">
+        <span class="pill"><span class="dot"></span>Places limitées pour la bêta</span>
+        <h1>Teste MyRoutine <span class="gradient-text">avant tout le monde</span></h1>
+        <p class="lead">Inscris-toi et reçois ton invitation pour la bêta Android dès qu’une place se libère.</p>
+    </header>
+
+    <div class="signup">
+        <aside class="perks">
+            <div class="perk"><span class="icon">{{ icons.icon('rocket') }}</span><div><b>Accès en avant-première</b><p>Installe l’app depuis le Play Store avant sa sortie publique.</p></div></div>
+            <div class="perk"><span class="icon blue">{{ icons.icon('message') }}</span><div><b>Ta voix compte</b><p>Tes retours orientent directement les prochaines versions.</p></div></div>
+            <div class="perk"><span class="icon green">{{ icons.icon('gift') }}</span><div><b>Gratuit, sans engagement</b><p>Tu peux te désinscrire à tout moment, sur simple demande.</p></div></div>
+        </aside>
+
+        <div class="form-card">
+            <h2>Réserve ta place</h2>
+            <p>Moins d’une minute. Les champs marqués d’un astérisque sont obligatoires.</p>
+
+            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+                {% if form.vars.errors|length %}
+                    <div class="form-errors">{{ form_errors(form) }}</div>
+                {% endif %}
+
+                <div class="form-grid">
+                    <div class="field">
+                        {{ form_label(form.firstName) }}
+                        {{ form_widget(form.firstName) }}
+                        {{ form_errors(form.firstName) }}
+                    </div>
+                    <div class="field">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+
+                    <fieldset class="field full">
+                        <legend>{{ form.platform.vars.label }} *</legend>
+                        <div class="choices">
+                            {% for choice in form.platform %}
+                                <div>{{ form_widget(choice) }}{{ form_label(choice) }}</div>
+                            {% endfor %}
+                        </div>
+                        {{ form_errors(form.platform) }}
+                    </fieldset>
+
+                    <div class="field full">
+                        <label for="{{ form.profile.vars.id }}">{{ form.profile.vars.label }} <span class="optional">(facultatif)</span></label>
+                        {{ form_widget(form.profile) }}
+                        {{ form_errors(form.profile) }}
+                    </div>
+
+                    <div class="field full">
+                        <label for="{{ form.motivation.vars.id }}">{{ form.motivation.vars.label }} <span class="optional">(facultatif)</span></label>
+                        {{ form_widget(form.motivation) }}
+                        {{ form_errors(form.motivation) }}
+                    </div>
+
+                    <div class="field full">
+                        <div class="consent">
+                            {{ form_widget(form.consent) }}
+                            <label for="{{ form.consent.vars.id }}">{{ form.consent.vars.label }} <a href="{{ path('privacy') }}" target="_blank">En savoir plus</a></label>
+                        </div>
+                        {{ form_errors(form.consent) }}
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">Je réserve ma place {{ icons.icon('arrow') }}</button>
+                    <small>Pas de spam. Un e-mail pour ton invitation, et c’est tout.</small>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Inscription confirmée · MyRoutine{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="thanks">
+        <span class="badge-ok">{{ icons.icon('check') }}</span>
+        <h1>Merci {{ signup.firstName }}, <span class="gradient-text">c’est noté&nbsp;!</span></h1>
+        <p class="lead">
+            Ta place pour l’accès anticipé est réservée.
+            {% if signup.emailSent ?? false %}
+                Un e-mail de confirmation vient de partir à <b>{{ signup.email }}</b>.
+            {% else %}
+                On t’écrit dès que ton invitation est prête.
+            {% endif %}
+        </p>
+
+        <div class="ticket">
+            <div>
+                <small>Ta place dans la file</small>
+                <b>Testeur·se {{ signup.platform }}</b>
+            </div>
+            <span class="rank gradient-text">#{{ position }}</span>
+        </div>
+
+        <ol class="next-steps">
+            <li><span class="n">1</span><span><b>Surveille ta boîte mail.</b> L’invitation contient le lien vers le test sur le Play Store.</span></li>
+            <li><span class="n">2</span><span><b>Installe l’app</b> et configure ton planning de la semaine.</span></li>
+            <li><span class="n">3</span><span><b>Dis-nous ce que tu en penses</b> en répondant simplement à nos e-mails.</span></li>
+        </ol>
+
+        <a class="btn btn-ghost" href="{{ path('home') }}">Retour à l’accueil</a>
+    </div>
+</div>
+{% endblock %}

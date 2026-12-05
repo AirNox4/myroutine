@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Fonctionnalités · MyRoutine{% endblock %}
+
+{% block body %}
+<div class="container">
+    <header class="page-head">
+        <span class="eyebrow">Fonctionnalités</span>
+        <h1>Quatre écrans pour <span class="gradient-text">tenir ta routine</span></h1>
+        <p class="lead">Chaque écran répond à une question simple&nbsp;: qu’est-ce que je fais maintenant, et est-ce que j’avance&nbsp;?</p>
+    </header>
+
+    <div class="rows">
+        <article class="row">
+            <div class="row-copy">
+                <span class="icon">{{ icons.icon('sun') }}</span>
+                <h2>Vue du jour</h2>
+                <p class="muted">En ouvrant l’app, tu vois ta journée et ta prochaine activité.</p>
+                <ul>
+                    <li>Coche chaque activité terminée</li>
+                    <li>Barre de progression de la journée</li>
+                    <li>Prochaine activité et son horaire</li>
+                </ul>
+            </div>
+            <div class="row-visual">
+                <div class="bar"><span></span></div>
+                <div class="task-list">
+                    <div class="task done"><span class="check"></span><div class="task-body"><b>Devoirs et révisions</b><small>18:00 – 19:00</small></div><span class="tag">Révisions</span></div>
+                    <div class="task done"><span class="check"></span><div class="task-body"><b>Dîner</b><small>19:00 – 20:00</small></div><span class="tag">Repas</span></div>
+                    <div class="task"><span class="check"></span><div class="task-body"><b>Jeux vidéo / loisirs</b><small>20:00 – 21:30</small></div><span class="tag">Loisirs</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="row">
+            <div class="row-copy">
+                <span class="icon blue">{{ icons.icon('calendar') }}</span>
+                <h2>Planning de la semaine</h2>
+                <p class="muted">Un planning différent pour chaque jour, parce qu’un mercredi ne ressemble pas à un lundi.</p>
+                <ul>
+                    <li>Ajout et modification en deux clics</li>
+                    <li>Catégories : école, révisions, sport, loisirs…</li>
+                    <li>Tri automatique par horaire</li>
+                </ul>
+            </div>
+            <div class="row-visual">
+                <div class="sched"><strong>13:30</strong><div>Programmation<br><small>Informatique</small></div><span class="tag info">Info</span></div>
+                <div class="sched"><strong>15:30</strong><div>Salle de sport<br><small>Sport</small></div><span class="tag sport">Sport</span></div>
+                <div class="sched"><strong>17:30</strong><div>Révisions<br><small>Révisions</small></div><span class="tag">Révisions</span></div>
+            </div>
+        </article>
+
+        <article class="row">
+            <div class="row-copy">
+                <span class="icon">{{ icons.icon('timer') }}</span>
+                <h2>Chrono de concentration</h2>
+                <p class="muted">La méthode des 25 minutes, intégrée. Tu choisis la durée, tu lances, tu te concentres.</p>
+                <ul>
+                    <li>Durée réglable de 1 à 180 minutes</li>
+                    <li>Pause et reprise à tout moment</li>
+                    <li>Alerte à la fin de la session</li>
+                </ul>
+            </div>
+            <div class="row-visual">
+                <div class="big-clock">18:47</div>
+                <div class="ring"><span></span></div>
+            </div>
+        </article>
+
+        <article class="row">
+            <div class="row-copy">
+                <span class="icon green">{{ icons.icon('chart') }}</span>
+                <h2>Statistiques de la semaine</h2>
+                <p class="muted">Ta régularité jour par jour. Pas pour te juger&nbsp;: pour voir ce qui marche.</p>
+                <ul>
+                    <li>Activités faites et prévues</li>
+                    <li>Taux de régularité de la semaine</li>
+                    <li>Graphique jour par jour</li>
+                </ul>
+            </div>
+            <div class="row-visual">
+                <div class="week">
+                    {% for day, pct in {Lun: 90, Mar: 70, Mer: 100, Jeu: 80, Ven: 60, Sam: 45, Dim: 30} %}
+                        <div><i style="height: {{ pct }}%"></i>{{ day }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <section class="section">
+        <div class="cta">
+            <h2>Envie de l’essayer avant tout le monde&nbsp;?</h2>
+            <p>Les places de la bêta Android sont attribuées dans l’ordre d’inscription.</p>
+            <a class="btn btn-primary btn-lg" href="{{ path('early_access') }}">Rejoindre l’accès anticipé {{ icons.icon('arrow') }}</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

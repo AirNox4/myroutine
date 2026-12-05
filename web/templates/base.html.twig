@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0b0c10">
+        <meta name="description" content="{% block description %}MyRoutine organise ta semaine, tes révisions et tes séances de sport, et te montre ta progression jour après jour.{% endblock %}">
+        <title>{% block title %}MyRoutine{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop stop-color=%22%238b7cff%22/><stop offset=%221%22 stop-color=%22%235b8cff%22/></linearGradient></defs><rect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22url(%23g)%22/><text x=%2232%22 y=%2244%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2234%22 fill=%22white%22 text-anchor=%22middle%22>M</text></svg>">
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        {% set route = app.current_route %}
+        <header class="site-header">
+            <div class="container">
+                <a class="brand" href="{{ path('home') }}"><span class="logo">M</span>MyRoutine</a>
+                <nav class="nav" aria-label="Navigation principale">
+                    <a href="{{ path('home') }}"{% if route == 'home' %} aria-current="page"{% endif %}>Accueil</a>
+                    <a href="{{ path('features') }}"{% if route == 'features' %} aria-current="page"{% endif %}>Fonctionnalités</a>
+                    <a href="{{ path('home') }}#faq">FAQ</a>
+                    {% if not (route starts with 'early_access') %}
+                        <a class="btn btn-primary btn-sm" href="{{ path('early_access') }}">Accès anticipé</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </header>
+
+        <main>{% block body %}{% endblock %}</main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <span>© {{ 'now'|date('Y') }} MyRoutine · Ton rythme. Tes objectifs. Ta progression.</span>
+                <nav aria-label="Liens de pied de page">
+                    <a href="{{ path('features') }}">Fonctionnalités</a>
+                    <a href="{{ path('early_access') }}">Accès anticipé</a>
+                    <a href="{{ path('privacy') }}">Confidentialité</a>
+                </nav>
+            </div>
+        </footer>
+    </body>
+</html>

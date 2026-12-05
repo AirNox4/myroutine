@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "symfony",
+      "runtimeExecutable": "C:\\Users\\UTILISATEUR\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.NTS.8.5_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "runtimeArgs": ["-S", "127.0.0.1:8000", "-t", "web/public"],
+      "port": 8000
+    },
+    {
+      "name": "mailpit",
+      "runtimeExecutable": "C:\\Users\\UTILISATEUR\\AppData\\Local\\Microsoft\\WinGet\\Packages\\axllent.mailpit_Microsoft.Winget.Source_8wekyb3d8bbwe\\mailpit.exe",
+      "runtimeArgs": ["--listen", "127.0.0.1:8025", "--smtp", "127.0.0.1:1025"],
+      "port": 8025
+    }
+  ]
+}

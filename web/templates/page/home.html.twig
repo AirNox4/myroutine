@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}MyRoutine · Ton planning personnel, enfin simple{% endblock %}
+
+{% block body %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-copy">
+            <span class="pill"><span class="dot"></span>Bêta Android bientôt ouverte</span>
+            <h1>Ton rythme.<br>Tes objectifs.<br><span class="gradient-text">Ta progression.</span></h1>
+            <p class="lead">MyRoutine organise ta semaine, tes révisions et tes séances de sport. Coche ce que tu as fait, lance un chrono de concentration et regarde ta régularité grimper.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" href="{{ path('early_access') }}">Rejoindre l’accès anticipé {{ icons.icon('arrow') }}</a>
+                <a class="btn btn-ghost btn-lg" href="{{ path('features') }}">Voir les fonctionnalités</a>
+            </div>
+            <div class="hero-proof">
+                <div class="avatars"><span>C</span><span>L</span><span>N</span></div>
+                {% if signup_count >= 10 %}
+                    <span><b>{{ signup_count }}</b> personnes attendent déjà leur invitation</span>
+                {% else %}
+                    <span>Les premiers inscrits testent l’app en avant-première</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="mockup" aria-hidden="true">
+            <div class="float-card one"><small>Régularité</small><b>86 %</b><small>cette semaine</small></div>
+            <div class="float-card two"><small>Session focus</small><b class="clock">24:12</b></div>
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <div class="phone-top"><span class="logo">M</span><div><b>MyRoutine</b><small>Vue du jour</small></div></div>
+                    <div class="phone-card">
+                        <span class="eyebrow">Mercredi</span>
+                        <h4>Ta journée</h4>
+                        <div class="bar"><span></span></div>
+                        <div class="task-list">
+                            <div class="task done"><span class="check"></span><div class="task-body"><b>Lycée</b><small>09:00 – 12:00</small></div><span class="tag">École</span></div>
+                            <div class="task done"><span class="check"></span><div class="task-body"><b>Déjeuner et repos</b><small>12:00 – 13:30</small></div><span class="tag">Repas</span></div>
+                            <div class="task done"><span class="check"></span><div class="task-body"><b>Projet perso en Python</b><small>13:30 – 15:00</small></div><span class="tag info">Info</span></div>
+                            <div class="task"><span class="check"></span><div class="task-body"><b>Salle de sport</b><small>15:30 – 16:45</small></div><span class="tag sport">Sport</span></div>
+                            <div class="task"><span class="check"></span><div class="task-body"><b>Révisions de maths</b><small>17:30 – 18:30</small></div><span class="tag">Révisions</span></div>
+                            <div class="task"><span class="check"></span><div class="task-body"><b>Temps libre</b><small>20:00 – 21:30</small></div><span class="tag">Loisirs</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="strip" aria-label="MyRoutine en chiffres">
+    <div class="container">
+        <div class="strip-item"><b>4</b><span>vues : jour, planning, focus, stats</span></div>
+        <div class="strip-item"><b>7 j</b><span>de planning modifiable</span></div>
+        <div class="strip-item"><b>25 min</b><span>sessions de concentration</span></div>
+        <div class="strip-item"><b>0</b><span>compte requis pour l’utiliser</span></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Tout ce qu’il faut, rien de plus</span>
+            <h2>Une app pensée pour tenir sur la durée</h2>
+            <p class="lead">Pas de tableau de bord surchargé. Ce que tu dois faire aujourd’hui, et la preuve que tu avances.</p>
+        </div>
+        <div class="features">
+            <article class="feature"><span class="icon">{{ icons.icon('sun') }}</span><h3>Vue du jour</h3><p>Tes activités du jour, la prochaine à venir et une barre de progression qui se remplit à chaque case cochée.</p></article>
+            <article class="feature"><span class="icon blue">{{ icons.icon('calendar') }}</span><h3>Planning hebdo</h3><p>Ajoute, modifie ou supprime tes créneaux pour chaque jour. Cours, sport, repas, loisirs : tout a sa catégorie.</p></article>
+            <article class="feature"><span class="icon">{{ icons.icon('timer') }}</span><h3>Chrono focus</h3><p>Des sessions de 25 minutes pour les devoirs, la programmation ou la lecture. Puis une vraie pause.</p></article>
+            <article class="feature"><span class="icon green">{{ icons.icon('chart') }}</span><h3>Statistiques</h3><p>Ta régularité jour par jour sur la semaine. Simple, visuel, motivant.</p></article>
+            <article class="feature"><span class="icon blue">{{ icons.icon('bell') }}</span><h3>Rappels</h3><p>Une notification au début de chaque activité pour ne plus laisser filer l’heure.</p></article>
+            <article class="feature"><span class="icon green">{{ icons.icon('lock') }}</span><h3>Données chez toi</h3><p>Ton planning reste enregistré sur ton appareil. Pas de compte, pas de pub.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:0">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Accès anticipé</span>
+            <h2>Comment ça se passe&nbsp;?</h2>
+        </div>
+        <div class="steps">
+            <div class="step"><h3>Tu t’inscris</h3><p>Prénom, e-mail et appareil. Ça prend moins d’une minute.</p></div>
+            <div class="step"><h3>Tu reçois ton invitation</h3><p>On t’ajoute aux testeurs de la bêta Android et tu installes l’app depuis le Play Store.</p></div>
+            <div class="step"><h3>Tu nous dis ce que tu en penses</h3><p>Tes retours décident des prochaines fonctionnalités.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="faq" style="padding-top:0">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Questions fréquentes</span>
+            <h2>Tu te demandes peut-être…</h2>
+        </div>
+        <div class="faq">
+            <details><summary>Est-ce que MyRoutine est gratuit&nbsp;?</summary><p>Oui. La bêta est gratuite pour tous les testeurs.</p></details>
+            <details><summary>Quand vais-je recevoir mon invitation&nbsp;?</summary><p>Les invitations partent par vagues, dans l’ordre d’inscription. Tu reçois un e-mail dès que ta place est prête.</p></details>
+            <details><summary>Et si j’ai un iPhone&nbsp;?</summary><p>La bêta commence sur Android. Inscris-toi quand même en choisissant « iPhone » : tu seras prévenu·e en priorité quand la version iOS arrive. En attendant, la version web fonctionne dans Safari.</p></details>
+            <details><summary>Que faites-vous de mon adresse e-mail&nbsp;?</summary><p>Elle sert uniquement à t’envoyer ton invitation et les nouvelles de la bêta. Tout est expliqué sur la page <a href="{{ path('privacy') }}">Confidentialité</a>.</p></details>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:0">
+    <div class="container">
+        <div class="cta">
+            <span class="icon">{{ icons.icon('rocket') }}</span>
+            <h2>Prêt·e à reprendre la main sur ta semaine&nbsp;?</h2>
+            <p>Réserve ta place parmi les premiers testeurs de MyRoutine.</p>
+            <a class="btn btn-primary btn-lg" href="{{ path('early_access') }}">Je m’inscris {{ icons.icon('arrow') }}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
