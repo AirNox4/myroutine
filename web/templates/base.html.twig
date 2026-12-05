@@ -21,6 +21,9 @@
                     <a href="{{ path('home') }}"{% if route == 'home' %} aria-current="page"{% endif %}>Accueil</a>
                     <a href="{{ path('features') }}"{% if route == 'features' %} aria-current="page"{% endif %}>Fonctionnalités</a>
                     <a href="{{ path('home') }}#faq">FAQ</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('admin_signups') }}"{% if route starts with 'admin' %} aria-current="page"{% endif %}>Admin</a>
+                    {% endif %}
                     {% if not (route starts with 'early_access') %}
                         <a class="btn btn-primary btn-sm" href="{{ path('early_access') }}">Accès anticipé</a>
                     {% endif %}

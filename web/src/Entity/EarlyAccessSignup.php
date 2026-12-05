@@ -44,6 +44,14 @@ class EarlyAccessSignup
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $invitedAt = null;
+
+    // SET NULL: deleting an admin account must not delete the signups this admin invited.
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    private ?Admin $invitedBy = null;
+
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
@@ -119,5 +127,36 @@ class EarlyAccessSignup
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    public function isInvited(): bool
+    {
+        return null !== $this->invitedAt;
+    }
+
+    public function getInvitedAt(): ?\DateTimeImmutable
+    {
+        return $this->invitedAt;
+    }
+
+    public function getInvitedBy(): ?Admin
+    {
+        return $this->invitedBy;
+    }
+
+    public function markInvited(Admin $by, \DateTimeImmutable $at = new \DateTimeImmutable()): static
+    {
+        $this->invitedAt = $at;
+        $this->invitedBy = $by;
+
+        return $this;
+    }
+
+    public function cancelInvitation(): static
+    {
+        $this->invitedAt = null;
+        $this->invitedBy = null;
+
+        return $this;
     }
 }

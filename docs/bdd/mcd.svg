@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 690" width="1100" height="690" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>MCD MyRoutine (Merise)</title>
+  <defs>
+    <style>
+      .ent { fill: #ffffff; stroke: #5b4fd6; stroke-width: 2; }
+      .head { fill: #8b7cff; }
+      .ename { fill: #ffffff; font-weight: 700; font-size: 15px; letter-spacing: .04em; }
+      .attr { fill: #1f2330; font-size: 14px; }
+      .id { text-decoration: underline; font-weight: 700; }
+      .asso { fill: #eef0ff; stroke: #5b8cff; stroke-width: 2; }
+      .aname { fill: #1f2a52; font-weight: 700; font-size: 14px; }
+      .link { stroke: #3b3f4c; stroke-width: 1.6; fill: none; }
+      .card { fill: #c2185b; font-weight: 700; font-size: 14px; }
+      .note { fill: #fafafa; stroke: #c9ccd6; stroke-dasharray: 5 4; }
+      .ntitle { fill: #1f2330; font-weight: 700; font-size: 14px; }
+      .ntext { fill: #4a4f5c; font-size: 13px; }
+    </style>
+  </defs>
+  <rect width="1100" height="690" fill="#ffffff"/>
+  <text x="30" y="26" class="ntitle" font-size="16">MCD · Site MyRoutine (accès anticipé)</text>
+
+  <!-- ADMINISTRATEUR -->
+  <rect class="ent" x="30" y="50" width="210" height="152" rx="4"/>
+  <path class="head" d="M34 50h202a4 4 0 0 1 4 4v28h-210v-28a4 4 0 0 1 4-4z"/>
+  <text class="ename" x="135" y="72" text-anchor="middle">ADMINISTRATEUR</text>
+  <text class="attr" x="46" y="106"><tspan class="id">id_admin</tspan></text>
+  <text class="attr" x="46" y="130">email_admin</text>
+  <text class="attr" x="46" y="154">mot_de_passe</text>
+  <text class="attr" x="46" y="178">date_creation</text>
+
+  <!-- INVITER -->
+  <path class="link" d="M240 106H278"/>
+  <path class="link" d="M382 106H420"/>
+  <ellipse class="asso" cx="330" cy="106" rx="52" ry="28"/>
+  <text class="aname" x="330" y="111" text-anchor="middle">INVITER</text>
+  <text class="card" x="244" y="97">0,n</text>
+  <text class="card" x="388" y="97">0,1</text>
+
+  <!-- INSCRIT -->
+  <rect class="ent" x="420" y="50" width="260" height="200" rx="4"/>
+  <path class="head" d="M424 50h252a4 4 0 0 1 4 4v28h-260v-28a4 4 0 0 1 4-4z"/>
+  <text class="ename" x="550" y="72" text-anchor="middle">INSCRIT</text>
+  <text class="attr" x="436" y="106"><tspan class="id">id_inscrit</tspan></text>
+  <text class="attr" x="436" y="130">prenom</text>
+  <text class="attr" x="436" y="154">email</text>
+  <text class="attr" x="436" y="178">attentes</text>
+  <text class="attr" x="436" y="202">date_inscription</text>
+  <text class="attr" x="436" y="226">date_invitation</text>
+
+  <!-- CHOISIR -->
+  <path class="link" d="M680 106H714"/>
+  <path class="link" d="M826 106H860"/>
+  <ellipse class="asso" cx="770" cy="106" rx="56" ry="28"/>
+  <text class="aname" x="770" y="111" text-anchor="middle">CHOISIR</text>
+  <text class="card" x="684" y="97">1,1</text>
+  <text class="card" x="832" y="97">0,n</text>
+
+  <!-- APPAREIL -->
+  <rect class="ent" x="860" y="50" width="210" height="104" rx="4"/>
+  <path class="head" d="M864 50h202a4 4 0 0 1 4 4v28h-210v-28a4 4 0 0 1 4-4z"/>
+  <text class="ename" x="965" y="72" text-anchor="middle">APPAREIL</text>
+  <text class="attr" x="876" y="106"><tspan class="id">code_appareil</tspan></text>
+  <text class="attr" x="876" y="130">libelle_appareil</text>
+
+  <!-- DÉCRIRE -->
+  <path class="link" d="M680 220L726 306"/>
+  <path class="link" d="M826 322H860"/>
+  <ellipse class="asso" cx="770" cy="322" rx="56" ry="28"/>
+  <text class="aname" x="770" y="327" text-anchor="middle">DÉCRIRE</text>
+  <text class="card" x="668" y="276">0,1</text>
+  <text class="card" x="832" y="313">0,n</text>
+
+  <!-- PROFIL -->
+  <rect class="ent" x="860" y="270" width="210" height="104" rx="4"/>
+  <path class="head" d="M864 270h202a4 4 0 0 1 4 4v28h-210v-28a4 4 0 0 1 4-4z"/>
+  <text class="ename" x="965" y="292" text-anchor="middle">PROFIL</text>
+  <text class="attr" x="876" y="326"><tspan class="id">code_profil</tspan></text>
+  <text class="attr" x="876" y="350">libelle_profil</text>
+
+  <!-- Règles de gestion -->
+  <rect class="note" x="30" y="410" width="1040" height="255" rx="8"/>
+  <text class="ntitle" x="50" y="440">Règles de gestion</text>
+  <text class="ntext" x="50" y="468">RG1 · Un inscrit choisit un et un seul appareil de test. Un appareil peut être choisi par aucun ou plusieurs inscrits.</text>
+  <text class="ntext" x="50" y="492">RG2 · Un inscrit peut indiquer au plus un profil (facultatif). Un profil peut décrire aucun ou plusieurs inscrits.</text>
+  <text class="ntext" x="50" y="516">RG3 · L’e-mail d’un inscrit est unique, sans tenir compte des majuscules. Le prénom, l’e-mail et l’appareil sont obligatoires.</text>
+  <text class="ntext" x="50" y="540">RG4 · L’e-mail d’un administrateur est unique. Le mot de passe est stocké haché, jamais en clair.</text>
+  <text class="ntext" x="50" y="564">RG5 · Un administrateur peut inviter aucun ou plusieurs inscrits. Un inscrit est invité au plus une fois, par un seul administrateur. L’invitation peut être annulée.</text>
+  <text class="ntext" x="50" y="588">RG6 · Si le compte d’un administrateur est supprimé, ses inscrits restent invités (date_invitation conservée), sans administrateur associé.</text>
+  <text class="ntext" x="50" y="612">RG7 · La consultation, l’export et la suppression d’inscrits par un administrateur ne sont pas historisés.</text>
+  <text class="ntext" x="50" y="644" font-style="italic">Hors MCD : messenger_messages et doctrine_migration_versions sont des tables techniques de Symfony.</text>
+</svg>

@@ -1,0 +1,137 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Inscrits · Admin MyRoutine{% endblock %}
+
+{% block body %}
+<div class="container admin">
+    <header class="admin-head">
+        <div>
+            <span class="eyebrow">Administration</span>
+            <h1>Inscrits à l’accès anticipé</h1>
+        </div>
+        <div class="admin-user">
+            <span class="muted">{{ app.user.userIdentifier }}</span>
+            <a class="btn btn-ghost btn-sm" href="{{ path('admin_logout') }}">Se déconnecter</a>
+        </div>
+    </header>
+
+    {% for message in app.flashes('success') %}
+        <div class="flash">{{ icons.icon('check') }}{{ message }}</div>
+    {% endfor %}
+
+    {% set filters = {q: q, platform: platform ? platform.value : null, status: status} %}
+    {% set filtering = q or platform or status %}
+
+    <section class="kpis" aria-label="Chiffres clés">
+        <div class="kpi"><small>Inscrits</small><b>{{ total }}</b></div>
+        <div class="kpi"><small>7 derniers jours</small><b>+{{ last_7_days }}</b></div>
+        <div class="kpi">
+            <small>Invités</small>
+            <b>{{ invited }}<span class="kpi-of"> / {{ total }}</span></b>
+            <span class="kpi-bar green"><span style="width: {{ total ? (invited / total * 100)|round : 0 }}%"></span></span>
+        </div>
+        {% for p in platforms %}
+            {% set n = by_platform[p.value] ?? 0 %}
+            <div class="kpi">
+                <small>{{ p.label }}</small>
+                <b>{{ n }}</b>
+                <span class="kpi-bar"><span style="width: {{ total ? (n / total * 100)|round : 0 }}%"></span></span>
+            </div>
+        {% endfor %}
+    </section>
+
+    <form class="toolbar" method="get" action="{{ path('admin_signups') }}" data-turbo-frame="_top">
+        <input type="search" name="q" value="{{ q }}" placeholder="Rechercher un prénom ou un e-mail" aria-label="Rechercher">
+        <select name="platform" aria-label="Filtrer par appareil">
+            <option value="">Tous les appareils</option>
+            {% for p in platforms %}
+                <option value="{{ p.value }}" {{ platform == p ? 'selected' }}>{{ p.label }}</option>
+            {% endfor %}
+        </select>
+        <select name="status" aria-label="Filtrer par statut">
+            <option value="">Tous les statuts</option>
+            <option value="a-inviter" {{ status == 'a-inviter' ? 'selected' }}>À inviter</option>
+            <option value="invites" {{ status == 'invites' ? 'selected' }}>Invités</option>
+        </select>
+        <button class="btn btn-sm" type="submit">Filtrer</button>
+        {% if filtering %}<a class="btn btn-ghost btn-sm" href="{{ path('admin_signups') }}">Réinitialiser</a>{% endif %}
+        <a class="btn btn-primary btn-sm toolbar-export" href="{{ path('admin_signups_export', filters) }}" data-turbo="false">Exporter en CSV</a>
+    </form>
+
+    <div class="table-card">
+        {% if total_filtered %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Inscrit·e</th>
+                        <th>Appareil</th>
+                        <th>Profil</th>
+                        <th>Attentes</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in signups %}
+                        <tr>
+                            <td class="rank-cell">#{{ s.id }}</td>
+                            <td>
+                                <b>{{ s.firstName }}</b>
+                                <a class="muted small" href="mailto:{{ s.email }}">{{ s.email }}</a>
+                            </td>
+                            <td><span class="tag {{ s.platform.value }}">{{ s.platform.label }}</span></td>
+                            <td class="muted">{{ s.profile ? s.profile.label : '—' }}</td>
+                            <td class="motivation">{{ s.motivation ?? '—' }}</td>
+                            <td class="muted nowrap" title="{{ s.createdAt|date('d/m/Y H:i:s') }}">{{ s.createdAt|date('d/m/Y') }}<br><small>{{ s.createdAt|date('H:i') }}</small></td>
+                            <td class="nowrap">
+                                {% if s.invited %}
+                                    <span class="status invited" title="{{ s.invitedBy ? 'Par ' ~ s.invitedBy.email : 'Administrateur supprimé' }}">Invité·e</span>
+                                    <small class="muted status-date">le {{ s.invitedAt|date('d/m/Y') }}</small>
+                                {% else %}
+                                    <span class="status pending">À inviter</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="row-actions">
+                                    <form method="post" action="{{ path('admin_signups_invite', {id: s.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('invite-signup-' ~ s.id) }}">
+                                        <input type="hidden" name="_back" value="{{ app.request.queryString }}">
+                                        {% if s.invited %}
+                                            <button class="btn btn-ghost btn-sm" type="submit">Annuler l’invitation</button>
+                                        {% else %}
+                                            <button class="btn btn-sm invite" type="submit">Marquer invité·e</button>
+                                        {% endif %}
+                                    </form>
+                                    <form method="post" action="{{ path('admin_signups_delete', {id: s.id}) }}"
+                                          onsubmit="return confirm('Supprimer définitivement l’inscription de {{ s.email|e('js') }} ?')">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete-signup-' ~ s.id) }}">
+                                        <input type="hidden" name="_back" value="{{ app.request.queryString }}">
+                                        <button class="btn btn-ghost btn-sm danger" type="submit">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-state">
+                <span class="icon">{{ icons.icon('message') }}</span>
+                <p>{{ filtering ? 'Aucun inscrit ne correspond à ces filtres.' : 'Personne ne s’est encore inscrit.' }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if pages > 1 %}
+        <nav class="pagination" aria-label="Pages">
+            {% for p in 1..pages %}
+                <a href="{{ path('admin_signups', filters|merge({page: p})) }}"{% if p == page %} aria-current="page"{% endif %}>{{ p }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+    <p class="muted small admin-foot">{{ total_filtered }} résultat{{ total_filtered > 1 ? 's' }}{% if filtering %} sur {{ total }}{% endif %}.</p>
+</div>
+{% endblock %}
